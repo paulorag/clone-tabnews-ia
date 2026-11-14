@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Nomes",
+  title: "TabNews - Em construção",
 };
 
 export default function RootLayout({ children }) {
