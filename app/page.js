@@ -54,7 +54,7 @@ export default function Home() {
       <ConfettiCelebration />
 
       <h1 style={{ fontSize: "2.5rem", marginBottom: "1.5rem" }}>
-        🚧 Em construção 🚧
+        🚧 Página quebrada de propósito 🚧
       </h1>
 
       <p style={{ fontSize: "1.25rem", lineHeight: 1.6 }}>
