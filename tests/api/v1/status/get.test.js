@@ -24,4 +24,8 @@ describe("GET /api/v1/status", () => {
     expect(responseBody.dependencies.database.max_connections).toEqual(100);
     expect(responseBody.dependencies.database.opened_connections).toEqual(1);
   });
+
+  it("teste proposital sem expect para validar ESLint do Vitest no CI", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
 });
