@@ -14,6 +14,7 @@ O **clone-tabnews-ia** é uma implementação do [TabNews](https://www.tabnews.c
 
 ## Regras de Desenvolvimento
 
+- **GitHub Flow obrigatório:** Toda alteração deve seguir o [GitHub Flow](https://docs.github.com/pt/get-started/using-github/github-flow): sempre parta da branch `main` atualizada para criar uma nova branch, faça os commits nela, abra um Pull Request para a `main` e faça o merge via PR. Após o merge, atualize a `main` local e apague a branch local e a branch remota.
 - **Testes E2E obrigatórios para toda rota:** Toda rota da aplicação (páginas e endpoints de API) precisa ter um teste E2E em `tests/` que acesse o servidor Next.js real e o banco de dados PostgreSQL real (sem mockar o servidor ou o banco).
 
 ## Comandos Úteis
