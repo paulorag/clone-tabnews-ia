@@ -1,4 +1,6 @@
-import { describe, expect, inject, it } from "vitest";
+import { describe, expect, inject, it, vi } from "vitest";
+
+vi.mock("node:path");
 
 const baseUrl = inject("baseUrl");
 
@@ -23,5 +25,11 @@ describe("GET /api/v1/status", () => {
     expect(responseBody.dependencies.database.version).toEqual("19.0");
     expect(responseBody.dependencies.database.max_connections).toEqual(100);
     expect(responseBody.dependencies.database.opened_connections).toEqual(1);
+  });
+
+  it("teste proposital com expect que nunca é executado para validar requireAssertions no CI", () => {
+    for (const item of []) {
+      expect(item).toBeDefined();
+    }
   });
 });

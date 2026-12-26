@@ -4,6 +4,7 @@ import database from "../../../../infra/database.js";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  const unusedVariable = "erro proposital para validar no-unused-vars no CI";
   const updatedAt = new Date().toISOString();
 
   const databaseStatusResult = await database.query(`
