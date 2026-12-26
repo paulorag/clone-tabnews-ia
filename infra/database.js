@@ -16,44 +16,66 @@ async function query(queryObject) {
 }
 
 async function getNewClient() {
-  const client = new Client({
-    host: process.env.POSTGRES_HOST,
-    port: Number(process.env.POSTGRES_PORT),
-    user: process.env.POSTGRES_USER,
-    database: process.env.POSTGRES_DB,
-    password: process.env.POSTGRES_PASSWORD,
-    ssl: getSSLValues(),
-  });
+  const client = new Client(getClientConfig());
 
   await client.connect();
   return client;
 }
 
-function getSSLValues() {
-  if (process.env.POSTGRES_CA) {
+function getClientConfig(env = process.env) {
+  const connectionString = env.DATABASE_URL?.trim();
+
+  if (connectionString) {
+    const host = getHostFromConnectionString(connectionString);
+
     return {
-      ca: process.env.POSTGRES_CA,
+      connectionString,
+      ssl: getSSLValues(host, env),
     };
   }
 
-  if (process.env.POSTGRES_SSL === "true") {
+  return {
+    host: env.POSTGRES_HOST,
+    port: Number(env.POSTGRES_PORT),
+    user: env.POSTGRES_USER,
+    database: env.POSTGRES_DB,
+    password: env.POSTGRES_PASSWORD,
+    ssl: getSSLValues(env.POSTGRES_HOST, env),
+  };
+}
+
+function getHostFromConnectionString(connectionString) {
+  try {
+    return new URL(connectionString).hostname.replace(/^\[(.+)\]$/, "$1");
+  } catch {
+    return undefined;
+  }
+}
+
+function getSSLValues(host, env = process.env) {
+  if (env.POSTGRES_CA) {
+    return {
+      ca: env.POSTGRES_CA,
+    };
+  }
+
+  if (env.POSTGRES_SSL === "true") {
     return true;
   }
 
-  if (process.env.POSTGRES_SSL === "false") {
+  if (env.POSTGRES_SSL === "false") {
     return false;
   }
 
-  const isLocalHost = ["localhost", "127.0.0.1", "::1"].includes(
-    process.env.POSTGRES_HOST,
-  );
+  const isLocalHost = ["localhost", "127.0.0.1", "::1"].includes(host);
 
-  return process.env.NODE_ENV === "production" && !isLocalHost;
+  return env.NODE_ENV === "production" && !isLocalHost;
 }
 
 const database = {
   query,
   getNewClient,
+  getClientConfig,
 };
 
 export default database;
